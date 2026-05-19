@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  --bg: #0a0e0a;
+  --bg-elevated: #11161a;
+  --bg-card: #161c1f;
+  --border: #1f2a2e;
+  --border-bright: #2a3b40;
+  --text: #d8e4d8;
+  --text-dim: #6b7d73;
+  --accent-green: #7dd87d;
+  --accent-amber: #f4b840;
+  --accent-red: #ff6b6b;
+  --accent-cyan: #5fd4d6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(125, 216, 125, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(244, 184, 64, 0.04) 0px, transparent 50%);
+}
+
+/* === TOPBAR === */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 14, 10, 0.85);
+  backdrop-filter: blur(8px);
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar-brand {
+  font-weight: 700; font-size: 1rem; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.topbar-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 12px var(--accent-green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.topbar-accent { color: var(--accent-amber); }
+.topbar-nav { display: flex; gap: 1.5rem; }
+.topbar-link {
+  color: var(--text-dim); text-decoration: none;
+  font-size: 0.85rem; letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.topbar-link:hover { color: var(--accent-amber); }
+
+/* === MAIN === */
+.main {
+  max-width: 1280px; margin: 0 auto; padding: 2rem;
+}
+
+/* === HOME === */
+.home-intro { margin-bottom: 3rem; padding: 2rem 0; }
+.home-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.04em; line-height: 1;
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-amber));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+.home-sub { color: var(--text-dim); font-size: 1rem; max-width: 50ch; }
+.home-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.home-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+  transition: all 0.2s ease;
+  display: block;
+}
+.home-card:hover {
+  border-color: var(--accent-amber);
+  background: var(--bg-elevated);
+  transform: translateY(-2px);
+}
+.home-card-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem; font-weight: 700;
+  color: var(--accent-amber);
+  letter-spacing: -0.02em;
+}
+.home-card-tag {
+  font-size: 0.75rem; color: var(--text-dim);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 0.25rem;
+}
+.home-card-text {
+  margin-top: 1rem; font-size: 0.85rem;
+  color: var(--text); line-height: 1.5;
+}
+.home-card-arrow {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  color: var(--text-dim);
+  transition: transform 0.2s, color 0.2s;
+}
+.home-card:hover .home-card-arrow {
+  transform: translateX(4px); color: var(--accent-amber);
+}
+
+/* === MODE BADGE === */
+.mode-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--accent-amber);
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+.mode-badge-header { display: flex; align-items: baseline; gap: 1rem; }
+.mode-badge-tag {
+  font-size: 0.7rem; color: var(--text-dim);
+  letter-spacing: 0.2em;
+}
+.mode-badge-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem; font-weight: 700;
+  color: var(--accent-amber);
+  letter-spacing: -0.03em;
+}
+.mode-badge-desc {
+  color: var(--text); font-size: 0.9rem;
+  line-height: 1.6; margin-top: 0.75rem;
+  max-width: 75ch;
+}
+.mode-badge-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border);
+}
+.mode-badge-times > div { display: flex; flex-direction: column; gap: 0.25rem; }
+.mode-badge-label {
+  font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.15em;
+}
+.mode-badge-times code {
+  color: var(--accent-green); font-size: 0.85rem;
+}
+.mode-badge-hint {
+  margin-top: 1rem; font-size: 0.75rem;
+  color: var(--text-dim); font-style: italic;
+}
+
+/* === GRID === */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* === CARD === */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.card:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+.card-image-wrap { position: relative; aspect-ratio: 1; overflow: hidden; }
+.card-image-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.85) contrast(1.05);
+}
+.card-id {
+  position: absolute; top: 0.5rem; left: 0.5rem;
+  background: rgba(10, 14, 10, 0.85);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.7rem; color: var(--accent-amber);
+  letter-spacing: 0.1em;
+}
+.card-body { padding: 1rem; }
+.card-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem; font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.card-meta {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-top: 0.5rem; font-size: 0.75rem;
+}
+.card-species { color: var(--text-dim); }
+.card-location {
+  margin-top: 0.75rem;
+  display: flex; flex-direction: column; gap: 0.15rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+}
+.card-label {
+  font-size: 0.65rem; color: var(--text-dim);
+  letter-spacing: 0.15em;
+}
+.card-value {
+  font-size: 0.8rem; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* === STATUS === */
+.status {
+  padding: 2rem; text-align: center;
+  color: var(--text-dim); font-size: 0.9rem;
+}
+.status-error { color: var(--accent-red); }
+
+/* === FOOTER === */
+.footer {
+  text-align: center; padding: 2rem;
+  color: var(--text-dim); font-size: 0.75rem;
+  letter-spacing: 0.15em; border-top: 1px solid var(--border);
+  margin-top: 4rem;
+}
